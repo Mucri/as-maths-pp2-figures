@@ -1,0 +1,30 @@
+import sys; sys.path.insert(0,'/home/claude/work')
+from figs import *
+import numpy as np
+OUT='/home/claude/as-maths-pp2-figures/p2-lesson05-logarithms-laws/'
+M='−'
+f=Fig(640,580)
+legend(f,60,34,[(BLUE,"y = 2ˣ",None),(ORANGE,"y = log₂x",None),(GREY,"y = x",'8,6')])
+ax=Axes(f,(70,80,520,460),(-3,6),(-3,6))
+ax.grid(range(-3,7),range(-3,7))
+ax.axes(xticks=[-2,-1,1,2,3,4,5],yticks=[-2,-1,1,2,3,4,5])
+ax.line(-3,-3,6,6,GREY,2.5,'8,6')
+ax.func(lambda x:2**x,BLUE,4.5)
+ax.func(lambda x:np.log2(x) if x>0 else np.nan,ORANGE,4.5,xr=(0.008,6))
+for (a,b) in [(0,1),(1,2),(2,4)]:
+    ax.dot(a,b,BLUE,6); ax.dot(b,a,ORANGE,6)
+ax.label(2,4,"(2, 4)",dx=-12,dy=-6,color=BLUE,anchor="end")
+ax.label(4,2,"(4, 2)",dx=10,dy=26,color=ORANGE,anchor="start")
+f.save(OUT+'fig5-1-index-and-log.png')
+f=Fig(640,500)
+legend(f,60,34,[(ORANGE,"y = log₂x",None),(GREEN,"y = log₁₀x",'12,6')])
+f.text(60,68,"Both pass through (1, 0) and exist only for x > 0",17,NAVY,"start")
+ax=Axes(f,(60,118,540,350),(-1,9),(-3,3.5))
+ax.f.add('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="%s" fill-opacity="0.10"/>'%(ax.X(-1),ax.y0,ax.X(0)-ax.X(-1),ax.h,RED))
+ax.grid(range(0,10),range(-3,4))
+ax.axes(xticks=[1,2,4,6,8],yticks=[-3,-2,-1,1,2,3])
+ax.func(lambda x:np.log2(x) if x>0 else np.nan,ORANGE,4.5,xr=(0.12,9))
+ax.func(lambda x:np.log10(x) if x>0 else np.nan,GREEN,4,'12,6',xr=(0.001,9))
+ax.dot(1,0,RED); ax.dot(8,3,ORANGE,6); ax.label(8,3,"(8, 3)",dx=-10,dy=-12,color=ORANGE,anchor="end")
+f.save(OUT+'fig5-2-log-graphs.png')
+print('ok')

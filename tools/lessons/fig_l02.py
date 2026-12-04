@@ -1,0 +1,71 @@
+import sys; sys.path.insert(0,'/home/claude/work')
+from figs import *
+import numpy as np
+OUT='/home/claude/as-maths-pp2-figures/p2-lesson02-modulus-equations-inequalities/'
+M='−'
+# 2.1 number lines
+f=Fig(640,330)
+ax=Axes(f,(40,0,560,330),(-1.5,7.5),(0,1))
+def nl(yb):
+    f.add('<line x1="30" y1="%d" x2="612" y2="%d" stroke="%s" stroke-width="2.5"/>'%(yb,yb,NAVY))
+    f.add('<path d="M620,%d l-12,-6 l0,12 z" fill="%s"/>'%(yb,NAVY))
+    for k in range(-1,8):
+        X=ax.X(k); f.add('<line x1="%.1f" y1="%d" x2="%.1f" y2="%d" stroke="%s" stroke-width="2"/>'%(X,yb-6,X,yb+6,NAVY))
+        f.text(X,yb+28,("%d"%k).replace('-',M),18,"#4A5568",bold=False)
+f.text(320,30,"|x "+M+" 3| < 2  means  1 < x < 5",20,BLUE)
+nl(110)
+f.add('<line x1="%.1f" y1="110" x2="%.1f" y2="110" stroke="%s" stroke-width="8"/>'%(ax.X(1),ax.X(5),BLUE))
+for x in (1,5): f.add('<circle cx="%.1f" cy="110" r="9" fill="#ffffff" stroke="%s" stroke-width="3.5"/>'%(ax.X(x),BLUE))
+f.add('<circle cx="%.1f" cy="110" r="6" fill="%s"/>'%(ax.X(3),NAVY))
+f.text(ax.X(3),78,"centre 3, within 2 either side",18,NAVY)
+f.text(320,190,"|x "+M+" 3| > 2  means  x < 1 or x > 5",20,ORANGE)
+nl(268)
+f.add('<line x1="30" y1="268" x2="%.1f" y2="268" stroke="%s" stroke-width="8"/>'%(ax.X(1),ORANGE))
+f.add('<line x1="%.1f" y1="268" x2="606" y2="268" stroke="%s" stroke-width="8"/>'%(ax.X(5),ORANGE))
+for x in (1,5): f.add('<circle cx="%.1f" cy="268" r="9" fill="#ffffff" stroke="%s" stroke-width="3.5"/>'%(ax.X(x),ORANGE))
+f.text(ax.X(3),236,"more than 2 away from 3",18,NAVY)
+f.save(OUT+'fig2-1-intervals.png')
+
+# 2.2 two Vs
+f=Fig(640,520)
+legend(f,60,34,[(BLUE,"y = |3x "+M+" 2|",None),(ORANGE,"y = |2x + 7|",'12,6')])
+ax=Axes(f,(60,80,540,400),(-5,11),(0,30))
+ax.grid(range(-4,12,2),range(0,31,5))
+ax.axes(xticks=[-4,-2,2,4,6,8,10],yticks=[5,10,15,20,25])
+ax.func(lambda x:abs(3*x-2),BLUE,4.5)
+ax.func(lambda x:abs(2*x+7),ORANGE,3.5,'12,6')
+ax.dot(-1,5,RED); ax.dot(9,25,RED)
+ax.label(-1,5,"("+M+"1, 5)",dx=-14,dy=-12,color=RED,anchor="end")
+ax.label(9,25,"(9, 25)",dx=-14,dy=-6,color=RED,anchor="end")
+f.save(OUT+'fig2-2-two-vs.png')
+
+# 2.3 inequality |x+2| > |2x-3|
+f=Fig(640,520)
+legend(f,60,34,[(BLUE,"y = |x + 2|",None),(ORANGE,"y = |2x "+M+" 3|",'12,6')])
+f.text(60,68,"They meet where x = 1/3 and x = 5",18,RED,"start")
+ax=Axes(f,(60,100,540,370),(-3,7),(0,11))
+xs=np.linspace(1/3,5,200)
+ax.shade(xs,[0]*len(xs),[abs(2*x-3) for x in xs],GREEN,0.0)
+ax.grid(range(-2,8),range(0,12,2))
+ax.f.add('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="%s" fill-opacity="0.12"/>'%(ax.X(1/3),ax.y0,ax.X(5)-ax.X(1/3),ax.h,GREEN))
+ax.axes(xticks=[-2,-1,1,2,3,4,5,6],yticks=[2,4,6,8,10])
+ax.func(lambda x:abs(x+2),BLUE,4.5)
+ax.func(lambda x:abs(2*x-3),ORANGE,3.5,'12,6')
+ax.dot(1/3,7/3,RED); ax.dot(5,7,RED)
+ax.label(2.6,10.2,"blue above orange",color=GREEN,size=18)
+f.save(OUT+'fig2-3-squaring-inequality.png')
+
+# 2.4 2x+5 < |x+1|
+f=Fig(640,520)
+legend(f,60,34,[(BLUE,"y = |x + 1|",None),(ORANGE,"y = 2x + 5",'12,6')])
+f.text(60,68,"They meet at ("+M+"2, 1)",18,RED,"start")
+ax=Axes(f,(60,100,540,370),(-6,2),(-4,7))
+ax.f.add('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="%s" fill-opacity="0.12"/>'%(ax.X(-6),ax.y0,ax.X(-2)-ax.X(-6),ax.h,GREEN))
+ax.grid(range(-6,3),range(-4,8,2))
+ax.axes(xticks=[-5,-4,-3,-2,-1,1],yticks=[-4,-2,2,4,6])
+ax.func(lambda x:abs(x+1),BLUE,4.5)
+ax.func(lambda x:2*x+5,ORANGE,3.5,'12,6')
+ax.dot(-2,1,RED)
+ax.label(-4,6.2,"line below the V: x < "+M+"2",color=GREEN,size=18)
+f.save(OUT+'fig2-4-line-and-v.png')
+print('ok')
