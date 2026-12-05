@@ -124,7 +124,7 @@ prac = practice([
 book = bookrefs([
     dict(section="Chapter 2 Logarithms and exponentials: &ldquo;Modelling curves&rdquo;", pages="30&ndash;34",
          examples="Example 2.4 (page 31); Example 2.5 (page 32); Example 2.6 (page 33)", keypoints="Chapter 2 Key Points (page 50)",
-         exercise="Exercise 2B (pages 35&ndash;38); Exercise 2C, questions 7, 11 and 13 (pages 47&ndash;49)")])
+         exercise="Exercise 2B (pages 35&ndash;39); Exercise 2C, questions 7, 11 and 13 (pages 47&ndash;49)")])
 res = resources(book, "2.2", "23")
 
 parts = [obj, intro, s1, s2, s3, vids, mis, apps, summ, kt, prac, res, end_badge(N),

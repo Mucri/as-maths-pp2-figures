@@ -5,7 +5,7 @@ from playwright.sync_api import sync_playwright
 from render import FILES
 REPO = "https://raw.githubusercontent.com/Mucri/as-maths-pp2-figures/main"
 with sync_playwright() as pw:
-    b = pw.chromium.launch()
+    b = pw.chromium.launch(executable_path="/usr/bin/google-chrome")
     for a in sys.argv[1:]:
         n = int(a)
         src = open('/home/claude/work/out/' + FILES[n]).read().replace(REPO, "file:///home/claude/as-maths-pp2-figures")
@@ -21,6 +21,7 @@ with sync_playwright() as pw:
             # open all details so answers are visible in the screenshot
             pg.evaluate("document.querySelectorAll('details').forEach(d=>d.open=true)")
             pg.screenshot(path='/home/claude/work/out/shot_%02d_%d.png' % (n, w), full_page=True)
-            print(n, w, "scrollWidth", sw, "OK" if sw <= w else "OVERFLOW", "broken imgs:", broken)
+            wide = pg.evaluate("""Array.from(document.querySelectorAll('table,img,iframe,pre')).filter(e=>{const p=e.parentElement.getBoundingClientRect();return e.getBoundingClientRect().right>p.right+1}).length""")
+            print(n, w, "scrollWidth", sw, "OK" if sw <= w else "OVERFLOW", "elements wider than their box:", wide, "broken imgs:", broken)
             pg.close()
     b.close()

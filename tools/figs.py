@@ -114,15 +114,16 @@ def rich(fig, x, y, parts, size=18, color=NAVY, anchor="start", bold=True):
     up = False
     for txt, sup in parts:
         if sup and not up:
-            spans.append('<tspan dy="-%d" font-size="%d">%s</tspan>' % (int(size * 0.45), int(size * 0.72), esc(txt))); up = True
+            spans.append('<tspan dx="2" dy="-%d" font-size="%d">%s</tspan>' % (int(size * 0.45), int(size * 0.72), esc(txt))); up = True
         elif sup and up:
             spans.append('<tspan font-size="%d">%s</tspan>' % (int(size * 0.72), esc(txt)))
         elif up:
-            spans.append('<tspan dy="%d" font-size="%d">%s</tspan>' % (int(size * 0.45), size, esc(txt))); up = False
+            spans.append('<tspan dx="5" dy="%d" font-size="%d">%s</tspan>' % (int(size * 0.45), size, esc(txt))); up = False
         else:
             spans.append('<tspan>%s</tspan>' % esc(txt))
-    fig.add('<text x="%.1f" y="%.1f" font-family="%s" font-size="%s" font-weight="%s" fill="%s" text-anchor="%s" stroke="#ffffff" stroke-width="5" paint-order="stroke">%s</text>'
-            % (x, y, FONT, size, "bold" if bold else "normal", color, anchor, "".join(spans)))
+    for paint in ('fill="#ffffff" stroke="#ffffff" stroke-width="5"', 'fill="%s"' % color):  # halo pass, then fill pass
+        fig.add('<text x="%.1f" y="%.1f" font-family="%s" font-size="%s" font-weight="%s" %s text-anchor="%s">%s</text>'
+                % (x, y, FONT, size, "bold" if bold else "normal", paint, anchor, "".join(spans)))
 
 def rich_legend(fig, x, y, entries, size=18, gap=30, maxw=None):
     """Legend with rich labels: entries = [(color, parts, dash)]; parts as in rich(). Wraps when wider than maxw."""

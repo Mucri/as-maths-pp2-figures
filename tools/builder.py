@@ -120,7 +120,7 @@ def table(headers, rows, widths=None):
 def figure(folder, fname, label, caption, alt, width=640):
     url = "%s/%s/%s" % (REPO_RAW, folder, fname)
     return ('<div style="text-align:center;margin:18px 0;">'
-            '<img src="%s" alt="%s" style="max-width:100%%;width:%dpx;height:auto;border:1px solid #E2E8F0;border-radius:6px;background:#ffffff;" />'
+            '<img src="%s" alt="%s" style="max-width:100%%;box-sizing:border-box;width:%dpx;height:auto;border:1px solid #E2E8F0;border-radius:6px;background:#ffffff;" />'
             '<p style="margin:8px 0 0 0;font-size:14px;color:#4A5568;font-style:italic;"><strong>%s</strong> %s</p></div>'
             % (url, html.escape(alt, quote=True), width, label, caption))
 

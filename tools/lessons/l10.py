@@ -112,7 +112,7 @@ prac = practice([
 book = bookrefs([
     dict(section="Chapter 3 Trigonometry: &ldquo;Compound-angle formulae&rdquo; and &ldquo;Uses of the compound-angle formulae&rdquo;", pages="55&ndash;59",
          examples="Example 3.3 (page 59)", keypoints="Chapter 3 Key Points (page 77)",
-         exercise="Exercise 3B (pages 59&ndash;60)")])
+         exercise="Exercise 3B (pages 59&ndash;61)")])
 res = resources(book, "2.3", "24")
 
 parts = [obj, intro, s1, s2, s3, s4, vids, mis, apps, summ, prac, res, end_badge(N),
