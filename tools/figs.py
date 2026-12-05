@@ -107,3 +107,33 @@ def legend(fig, x, y, entries, size=18, gap=28, maxw=None):
         fig.text(cx + 44, cy, lab, size, color, "start")
         cx += w + 18
     return cy
+
+def rich(fig, x, y, parts, size=18, color=NAVY, anchor="start", bold=True):
+    """Text with superscripts: parts = [(text, is_sup), ...]. Superscripts are drawn smaller and raised."""
+    spans = []
+    up = False
+    for txt, sup in parts:
+        if sup and not up:
+            spans.append('<tspan dy="-%d" font-size="%d">%s</tspan>' % (int(size * 0.45), int(size * 0.72), esc(txt))); up = True
+        elif sup and up:
+            spans.append('<tspan font-size="%d">%s</tspan>' % (int(size * 0.72), esc(txt)))
+        elif up:
+            spans.append('<tspan dy="%d" font-size="%d">%s</tspan>' % (int(size * 0.45), size, esc(txt))); up = False
+        else:
+            spans.append('<tspan>%s</tspan>' % esc(txt))
+    fig.add('<text x="%.1f" y="%.1f" font-family="%s" font-size="%s" font-weight="%s" fill="%s" text-anchor="%s" stroke="#ffffff" stroke-width="5" paint-order="stroke">%s</text>'
+            % (x, y, FONT, size, "bold" if bold else "normal", color, anchor, "".join(spans)))
+
+def rich_legend(fig, x, y, entries, size=18, gap=30, maxw=None):
+    """Legend with rich labels: entries = [(color, parts, dash)]; parts as in rich(). Wraps when wider than maxw."""
+    cx, cy = x, y
+    maxw = maxw or fig.W - x - 10
+    for color, parts, dash in entries:
+        n = sum(len(t) * (0.72 if s else 1.0) for t, s in parts)
+        w = 40 + 10 + n * size * 0.56
+        if cx + w > x + maxw and cx > x:
+            cx = x; cy += gap
+        fig.add('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="%s" stroke-width="4"%s/>' % (cx, cy - 6, cx + 36, cy - 6, color, (' stroke-dasharray="%s"' % dash) if dash else ""))
+        rich(fig, cx + 44, cy, parts, size, color)
+        cx += w + 18
+    return cy

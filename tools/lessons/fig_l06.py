@@ -1,0 +1,51 @@
+import sys; sys.path.insert(0,'/home/claude/work')
+from figs import *
+import numpy as np
+OUT='/home/claude/as-maths-pp2-figures/p2-lesson06-ex-lnx-exponential-equations/'
+M='−'
+# Fig 6.1 y = e^(kx) for k = 1, 2, -1, -0.5
+f=Fig(640,600)
+rich_legend(f,60,34,[(BLUE,[("y = e",0),("x",1)],None),(NAVY,[("y = e",0),("2x",1)],'10,6'),(ORANGE,[("y = e",0),(M+"x",1)],None),(GREEN,[("y = e",0),(M+"0.5x",1)],'4,5')])
+ax=Axes(f,(70,110,520,450),(-3,3),(-1.3,8))
+ax.grid(range(-3,4),range(0,9))
+ax.axes(xticks=[-3,-2,-1,1,2,3],yticks=[1,2,4,6,8])
+ax.func(lambda x:np.exp(x),BLUE,4.5)
+ax.func(lambda x:np.exp(2*x),NAVY,4,'10,6')
+ax.func(lambda x:np.exp(-x),ORANGE,4.5)
+ax.func(lambda x:np.exp(-0.5*x),GREEN,4,'4,5')
+ax.line(0,1,-1.2,1.0,RED,2)
+ax.dot(0,1,RED,7); ax.label(-1.2,1.0,"(0, 1)",dx=-6,dy=7,color=RED,anchor="end")
+ax.label(1.9,-1.0,"asymptote y = 0 (the x-axis)",color=GREY,size=16)
+f.save(OUT+'fig6-1-ekx-graphs.png')
+# Fig 6.2 e^x and ln x reflected in y = x
+f=Fig(640,600)
+rich_legend(f,60,34,[(BLUE,[("y = e",0),("x",1)],None),(ORANGE,[("y = ln x",0)],None),(GREY,[("y = x",0)],'8,6')])
+ax=Axes(f,(70,90,520,470),(-3,5),(-3,5))
+ax.grid(range(-3,6),range(-3,6))
+ax.axes(xticks=[-2,-1,1,2,3,4],yticks=[-2,-1,1,2,3,4])
+ax.line(-3,-3,5,5,GREY,2.5,'8,6')
+ax.func(lambda x:np.exp(x),BLUE,4.5)
+ax.func(lambda x:np.log(x) if x>0 else np.nan,ORANGE,4.5,xr=(0.01,5))
+e=np.e
+for (a,b) in [(0,1),(1,e)]:
+    ax.dot(a,b,BLUE,6); ax.dot(b,a,ORANGE,6)
+ax.label(0,1,"(0, 1)",dx=-16,dy=-16,color=BLUE,anchor="end")
+ax.label(1,0,"(1, 0)",dx=10,dy=52,color=ORANGE,anchor="start")
+ax.label(1,e,"(1, e)",dx=-12,dy=0,color=BLUE,anchor="end")
+ax.label(e,1,"(e, 1)",dx=10,dy=26,color=ORANGE,anchor="start")
+f.save(OUT+'fig6-2-ex-and-lnx.png')
+# Fig 6.3 5 x 0.85^x < 2
+X0=np.log(0.4)/np.log(0.85)
+f=Fig(640,520)
+rich_legend(f,60,34,[(BLUE,[("y = 5 × 0.85",0),("x",1)],None),(ORANGE,[("y = 2",0)],'10,6')])
+ax=Axes(f,(70,80,520,390),(0,16),(0,6))
+ax.f.add('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="%s" fill-opacity="0.12"/>'%(ax.X(X0),ax.y0,ax.X(16)-ax.X(X0),ax.h,GREEN))
+ax.grid(range(0,17,2),range(0,7))
+ax.axes(xticks=[2,4,6,8,10,12,14],yticks=[1,2,3,4,5])
+ax.line(0,2,16,2,ORANGE,3,'10,6')
+ax.func(lambda x:5*0.85**x,BLUE,4.5)
+ax.line(X0,0,X0,2,GREEN,2.5,'5,4')
+ax.dot(X0,2,GREEN,7); ax.label(X0,2,"(5.64, 2)",dx=12,dy=-12,color=GREEN,anchor="start")
+ax.label(11.2,4.3,"curve below the line: x > 5.64",color=GREEN,size=17)
+f.save(OUT+'fig6-3-inequality.png')
+print('ok')

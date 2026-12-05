@@ -24,3 +24,28 @@ V = {
      dict(id="FT4K0YwQWXk", title="Laws of Logarithms and Solving Logarithmic Equations", channel="A Level Maths Tutor | John Armstrong", length="6:53",
           section="3. Solving logarithmic equations", look="")],
 }
+
+# Days 2026-12-05: Chrome was not available. Title and channel were read from YouTube oEmbed (which also
+# confirms embedding is allowed); LENGTH NOT VERIFIED (YouTube blocked the length lookup). Lessons marked needs-check.
+V.update({
+ 6: [dict(id="mb-Pbi_45TA", title="Logarithms: Exponential Functions and the Natural Log - A-Level Maths", channel="I'm Stuck - GCSE and A-Level Revision", length="not yet confirmed (playback stops at 10:00)",
+          section="1 and 2. e<sup>x</sup>, ln x and their graphs", look=""),
+     dict(id="KFnD2Rx7u_Y", title="Solve Exponential Inequalities with Logarithms - The Maths Prof", channel="The Maths Prof", length="not yet confirmed (playback stops at 10:00)",
+          section="4. Inequalities with the unknown in an index", look="Watch for the step where the presenter checks the sign of the logarithm before dividing.")],
+ 7: [dict(id="WflfP8vaEsI", title="Reduction to Linear Form 1 (Exponentials & Logarithms 11) | A-Level Maths", channel="Jack's Maths", length="not yet confirmed (playback stops at 10:00)",
+          section="1. Power laws y = kx<sup>n</sup>", look=""),
+     dict(id="6gSaVmkr7aM", title="Reduction to Linear Form 2 (Exponentials & Logarithms 12) | A-Level Maths", channel="Jack's Maths", length="not yet confirmed (playback stops at 10:00)",
+          section="2. Exponential laws y = k(a<sup>x</sup>)", look="")],
+ 8: [dict(id="XFE4S5iyAxU", title="Reciprocal Trigonometric Functions - Sec, Cosec and Cot - A-Level Maths", channel="I'm Stuck - GCSE and A-Level Revision", length="not yet confirmed (playback stops at 10:00)",
+          section="1 and 2. Definitions and graphs", look=""),
+     dict(id="c-Av9XSzQo8", title="Trigonometry : Graphs of sec, cosec and cot : ExamSolutions", channel="ExamSolutions", length="not yet confirmed (playback stops at 10:00)",
+          section="2. The graphs of sec, cosec and cot", look="")],
+ 9: [dict(id="sYEiNJl7Jo4", title="Pythagorean Identities for Sec, Cosec and Cot", channel="A Level Maths Tutor | John Armstrong", length="not yet confirmed (playback stops at 10:00)",
+          section="1. Deriving the identities", look=""),
+     dict(id="NtvH_05F_Rs", title="Trigonometry - Solving Equations Sec, Cosec, Cot Examples", channel="Josh Robinson Maths", length="not yet confirmed (playback stops at 10:00)",
+          section="2. Solving equations", look="")],
+ 10: [dict(id="40r1j5yORCQ", title="A Level Mathematics: Compound Angle Formulae", channel="Mathematics with Simon", length="not yet confirmed (playback stops at 10:00)",
+          section="1 and 2. The formulae and exact values", look=""),
+      dict(id="G3Zrt2ZrJKU", title="Trigonometry: Compound Angles - A-Level Maths", channel="I'm Stuck - GCSE and A-Level Revision", length="not yet confirmed (playback stops at 10:00)",
+          section="3 and 4. Simplifying and solving", look="")],
+})
